@@ -2,7 +2,9 @@
 <html lang="es" data-theme="dark">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AsyncGaming Store</title>
+    <link rel="icon" href="/public/img/logo.jpg" type="image/jpeg">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,15 +14,15 @@
         /* Variables de Tema */
         [data-theme="dark"] {
             --bg-principal: #08090c;
-            --bg-nav-footer: #11141a;
+            --bg-nav-footer: #f0f2f600;
             --bg-card: #131722;
             --text-color: #e2e8f0;
-            --text-glow: #ffffff;
+            --text-glow: #8d8d8d;
             --text-muted: #94a3b8;
             --accent-color: #7c3aed;
             --accent-glow: #00f2fe;
             --border-color: #1e293b;
-            --input-bg: #0f172a;
+            --input-bg: #4f4f4f;
         }
 
         [data-theme="light"] {
@@ -63,6 +65,8 @@
         }
         .logo-text { font-weight: 900; color: var(--text-glow); margin: 0; font-size: 1.6rem; letter-spacing: 2px; }
         .logo-accent { color: var(--accent-color); }
+        .logo-link { display: flex; align-items: center; gap: 0.9rem; text-decoration: none; }
+        .logo-img { width: 48px; height: 48px; object-fit: contain; background: transparent; border-radius: 12px; image-rendering: optimizeQuality; image-rendering: -webkit-optimize-contrast; }
         
         .nav-hub-btn {
             background: transparent;
@@ -86,6 +90,51 @@
         }
         .ping-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
 
+        /* ==========================================================================
+           MEJORAS VISUALES DEL CARRUSEL (HERO BANNER)
+           ========================================================================== */
+        .hero-carousel-item {
+            height: 450px; /* Incrementada para una presencia más imponente */
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(124, 58, 237, 0.1);
+        }
+        .hero-store-banner-slide {
+            height: 100%;
+            display: flex;
+            align-items: flex-end;
+            padding: 50px;
+            background-position: center 25%; /* Evita que se corten las cabezas de los personajes */
+            background-size: cover;
+            background-repeat: no-repeat;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        /* Capa de optimización: Doble degradado para legibilidad extrema y fusión con fondo oscuro */
+        .hero-overlay {
+            position: absolute; top:0; left:0; width:100%; height:100%;
+            background: linear-gradient(90deg, rgba(8,9,12,0.95) 0%, rgba(8,9,12,0.4) 50%, rgba(8,9,12,0) 100%),
+                        linear-gradient(0deg, rgba(8,9,12,1) 0%, rgba(8,9,12,0) 60%);
+            z-index: 1;
+        }
+        .hero-content { position: relative; z-index: 2; max-width: 650px; text-shadow: 0 2px 4px rgba(0,0,0,0.8); }
+
+        /* Clases exclusivas con imágenes estilizadas */
+        .slide-cyberpunk { background-image: url('../public/img/cyberpunk.jpg') !important; }
+        .slide-hollow { background-image: url('../public/img/hollowknight.jpg') !important; }
+        .slide-zelda { background-image: url('../public/img/zelda.jpg') !important; }
+        .slide-resident { background-image: url('../public/img/residentevil2.jpg') !important; }
+        .slide-minecraft { background-image: url('../public/img/minecraft.jpg') !important; }
+
+        /* Estilo sutil de los botones e indicadores del carrusel */
+        .carousel-indicators [data-bs-target] {
+            width: 10px; height: 10px; border-radius: 50%; margin: 0 6px; background-color: var(--text-muted); opacity: 0.5; transition: all 0.3s;
+        }
+        .carousel-indicators .active { background-color: var(--accent-color) !important; width: 28px; border-radius: 6px; opacity: 1; }
+        .carousel-control-prev, .carousel-control-next { width: 6%; filter: drop-shadow(0px 2px 5px rgba(0,0,0,0.9)); }
+
         /* Hero Spotlight Banner */
         .hero-store-banner {
             background: linear-gradient(90deg, rgba(124,58,237,0.25) 0%, rgba(8,9,12,0.6) 100%), url('../public/img/cyberpunk.jpg') center/cover;
@@ -101,6 +150,32 @@
             background-repeat: no-repeat;
             image-rendering: auto;
         }
+
+        /* Ajustes y corrección de imágenes del Carrusel */
+        .hero-carousel-item {
+            height: 380px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-store-banner-slide {
+            height: 100%;
+            display: flex;
+            align-items: flex-end;
+            padding: 40px;
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+        
+        /* Forzar imágenes únicas por clase para evitar duplicaciones por JS */
+        .slide-cyberpunk { background-image: linear-gradient(90deg, rgba(8,9,12,0.85) 0%, rgba(8,9,12,0.4) 100%), url('../public/img/cyberpunk.jpg') !important; }
+        .slide-hollow { background-image: linear-gradient(90deg, rgba(8,9,12,0.85) 0%, rgba(8,9,12,0.4) 100%), url('../public/img/hollow.jpg') !important; }
+        .slide-zelda { background-image: linear-gradient(90deg, rgba(8,9,12,0.85) 0%, rgba(8,9,12,0.4) 100%), url('../public/img/zelda_totk.jpg') !important; }
+        .slide-resident { background-image: linear-gradient(90deg, rgba(8,9,12,0.85) 0%, rgba(8,9,12,0.4) 100%), url('../public/img/re4.jpg') !important; }
+        .slide-minecraft { background-image: linear-gradient(90deg, rgba(8,9,12,0.85) 0%, rgba(8,9,12,0.4) 100%), url('../public/img/minecraft.jpg') !important; }
+
         .hero-overlay {
             position: absolute; top:0; left:0; width:100%; height:100%;
             background: linear-gradient(0deg, rgba(8,9,12,1) 0%, rgba(8,9,12,0.2) 100%);
@@ -319,13 +394,158 @@
         }
         .btn-wishlist:hover { transform: scale(1.1); background: rgba(8, 9, 12, 0.9); }
         .btn-wishlist.active { color: #ef4444; border-color: #ef4444; }
-    </style>
+
+        .ai-chat-widget {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            width: 310px;
+            max-width: calc(100vw - 32px);
+            z-index: 2000;
+            font-family: 'Rajdhani', sans-serif;
+        }
+        .ai-chat-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, #7c3aed, #0ea5e9);
+            color: white;
+            font-size: 1.2rem;
+            box-shadow: 0 22px 40px rgba(0,0,0,0.28);
+            cursor: pointer;
+            position: absolute;
+            right: 0;
+            bottom: 0;
+        }
+        .ai-chat-panel {
+            position: absolute;
+            right: 0;
+            bottom: 70px;
+            width: 100%;
+            max-height: 460px;
+            background: rgba(12, 14, 22, 0.98);
+            border: 1px solid rgba(124, 58, 237, 0.4);
+            border-radius: 22px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.36);
+            overflow: hidden;
+            backdrop-filter: blur(14px);
+        }
+        .ai-chat-panel.d-none { display: none; }
+        .ai-chat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 16px;
+            background: rgba(20, 23, 35, 0.95);
+            border-bottom: 1px solid rgba(124, 58, 237, 0.25);
+        }
+        .ai-chat-header h4 {
+            margin: 0;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            color: #f8fafc;
+        }
+        .ai-chat-header button {
+            border: none;
+            background: transparent;
+            color: #94a3b8;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        .ai-chat-messages {
+            padding: 16px;
+            height: 310px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: linear-gradient(180deg, rgba(8,9,12,0.96), rgba(15,23,42,0.96));
+        }
+        .ai-chat-message {
+            max-width: 92%;
+            line-height: 1.5;
+            font-size: 0.95rem;
+            padding: 10px 14px;
+            border-radius: 16px;
+            white-space: pre-line;
+        }
+        .ai-chat-message.bot { align-self: flex-start; background: rgba(124,58,237,0.16); color: #e2e8f0; }
+        .ai-chat-message.user { align-self: flex-end; background: rgba(255,255,255,0.08); color: #f8fafc; border: 1px solid rgba(255,255,255,0.08); }
+        .ai-chat-input-area {
+            display: flex;
+            gap: 10px;
+            padding: 14px 16px;
+            background: rgba(10, 12, 18, 0.95);
+        }
+        .ai-chat-input-area input {
+            flex: 1;
+            border-radius: 999px;
+            border: 1px solid rgba(124,58,237,0.25);
+            background: rgba(15, 23, 42, 0.9);
+            color: #f8fafc;
+            padding: 10px 16px;
+            outline: none;
+            font-size: 0.95rem;
+        }
+        .ai-chat-input-area button {
+            border-radius: 999px;
+            border: none;
+            padding: 10px 16px;
+            background: #7c3aed;
+            color: white;
+            cursor: pointer;
+        }
+
+        .nav-left { display: flex; align-items: center; gap: 30px; flex-wrap: wrap; }
+        .nav-right { display: flex; align-items: center; gap: 12px; width: 68%; justify-content: flex-end; flex-wrap: wrap; }
+        .filtro-precio-wrapper { background: var(--bg-card); border-color: var(--border-color) !important; width: 190px; }
+
+        @media (max-width: 992px) {
+            nav { padding: 12px 20px; }
+            .nav-left, .nav-right { width: 100%; justify-content: center; }
+            .nav-right { justify-content: flex-start; }
+            .nav-right > * { flex: 1 1 auto; min-width: 120px; }
+            .filtro-precio-wrapper { width: 100%; }
+            .barra-lateral { width: 100%; }
+            .contenedor-principal { flex-direction: column; }
+            .hero-store-banner { height: auto; padding: 24px; }
+            .logo-text { font-size: 1.45rem; }
+        }
+
+        @media (max-width: 992px) {
+            nav { padding: 12px 20px; }
+            .nav-left, .nav-right { width: 100%; justify-content: center; }
+            .nav-right { justify-content: flex-start; }
+            .nav-right > * { flex: 1 1 auto; min-width: 120px; }
+            .filtro-precio-wrapper { width: 100%; }
+            .barra-lateral { width: 100%; }
+            .contenedor-principal { flex-direction: column; }
+            .hero-carousel-item { height: auto; }
+            .hero-store-banner-slide { height: auto; padding: 24px; }
+            .logo-text { font-size: 1.45rem; }
+        }
+
+        @media (max-width: 576px) {
+            .nav-right { gap: 10px; }
+            .nav-left { gap: 15px; }
+            .btn-action-game, .btn-gaming-cat { font-size: 0.75rem; }
+            .logo-text { font-size: 1.25rem; }
+            .barra-lateral { padding: 18px; }
+            .nav-right > * { min-width: 100%; }
+            .ping-container { width: 100%; justify-content: space-between; }
+            .card-body-custom { padding: 14px; }
+        }
+        </style>
 </head>
 <body>
 
     <nav>
-        <div style="display: flex; align-items: center; gap: 30px;">
-            <h1 class="logo-text" style="cursor: pointer;" onclick="cambiarVistaHub('tienda')">AsyncGaming <span class="logo-accent">Store</span></h1>
+        <div class="nav-left">
+            <a class="logo-link" href="#" onclick="cambiarVistaHub('tienda')">
+                <img class="logo-img" src="../public/img/logo.png" alt="Async Gaming Store logo">
+                <h1 class="logo-text">AsyncGaming <span class="logo-accent">Store</span></h1>
+            </a>
             <div class="d-flex gap-1">
                 <button class="nav-hub-btn active" id="btn-hub-tienda" onclick="cambiarVistaHub('tienda')">TIENDA</button>
                 <button class="nav-hub-btn" id="btn-hub-biblioteca" onclick="cambiarVistaHub('biblioteca')">
@@ -334,9 +554,9 @@
             </div>
         </div>
         
-        <div style="display: flex; align-items: center; gap: 12px; width: 68%; justify-content: flex-end;">
+        <div class="nav-right">
             
-            <div class="d-flex align-items-center gap-2 px-2 py-1 rounded border" style="background: var(--bg-card); border-color: var(--border-color) !important; width: 190px;">
+            <div class="d-flex align-items-center gap-2 px-2 py-1 rounded border filtro-precio-wrapper">
                 <span class="text-custom-muted small fw-bold" style="font-size:0.7rem; font-family:'Orbitron';">MAX: $<span id="val-precio">70</span></span>
                 <input type="range" id="filtro-precio" min="0" max="70" value="70" class="form-range" oninput="actualizarTextoPrecioSlider()" onchange="ejecutarFiltradoConLoader()">
             </div>
@@ -344,6 +564,10 @@
             <div class="ping-container" id="ping-display">
                 <span class="ping-dot" id="ping-dot" style="background-color: #10b981;"></span>
                 <span class="text-custom-muted">MS: <span id="ping-ms" style="color: var(--text-glow); font-weight: bold;">24</span></span>
+            </div>
+
+            <div class="ping-container" id="contador-vistas-container" style="background: var(--bg-card); padding: 8px 14px; border-radius: 30px; border: 1px solid var(--border-color); font-size: 0.75rem;">
+                <span class="text-custom-muted">VISITAS: <span id="contador-vistas" style="color: var(--text-glow); font-weight: bold;">0</span></span>
             </div>
 
             <button class="btn btn-sm fw-bold px-2" id="btn-rendimiento" onclick="alternarPerfilRendimiento()" style="font-family: 'Orbitron'; font-size: 0.7rem; border: 1px solid var(--border-color); color: var(--text-muted); background: var(--bg-card); border-radius: 20px; height: 34px;">
@@ -374,20 +598,92 @@
     </nav>
 
     <div id="vista-tienda" class="container mt-4">
-        <div class="hero-store-banner">
-            <div class="hero-overlay"></div>
-            <div class="hero-content">
-                <span class="badge bg-warning text-dark mb-2 fw-bold px-3 py-2" style="font-family:'Orbitron'; font-size:0.75rem;">DESTACADO DE LA SEMANA</span>
-                <h2 class="display-5 fw-black text-white text-uppercase m-0 mb-2" style="font-weight:900;">CYBERPUNK 2077</h2>
-                <p class="text-custom-muted mb-4 fs-5">Sumergiste en los callejones oscuros de Night City con la actualización definitiva del Kernel de simulación.</p>
-                <button class="btn btn-action-game px-4 py-3" onclick="mostrarDetalleJuego(3)">VER DETALLES DEL JUEGO</button>
+        
+        <div id="heroGamesCarousel" class="carousel slide hero-carousel-item mb-4" data-bs-ride="carousel">
+            <div class="carousel-indicators" style="z-index: 5;">
+                <button type="button" data-bs-target="#heroGamesCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#heroGamesCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#heroGamesCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                <button type="button" data-bs-target="#heroGamesCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+                <button type="button" data-bs-target="#heroGamesCarousel" data-bs-slide-to="4" aria-label="Slide 5"></button>
             </div>
+            
+            <div class="carousel-inner h-100">
+                <div class="carousel-item active h-100">
+                    <div class="hero-store-banner-slide slide-cyberpunk">
+                        <div class="hero-overlay"></div>
+                        <div class="hero-content">
+                            <span class="badge bg-warning text-dark mb-2 fw-bold px-3 py-2" style="font-family:'Orbitron'; font-size:0.75rem;">DESTACADO DE LA SEMANA</span>
+                            <h2 class="display-5 fw-black text-white text-uppercase m-0 mb-2" style="font-weight:900;">CYBERPUNK 2077</h2>
+                            <p class="text-custom-muted mb-4 fs-5">Sumérgete en los callejones oscuros de Night City con la actualización definitiva del Kernel de simulación.</p>
+                            <button class="btn btn-action-game px-4 py-3" onclick="mostrarDetalleJuego(3)">VER DETALLES DEL JUEGO</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="carousel-item h-100">
+                    <div class="hero-store-banner-slide slide-hollow">
+                        <div class="hero-overlay"></div>
+                        <div class="hero-content">
+                            <span class="badge bg-warning text-dark mb-2 fw-bold px-3 py-2" style="font-family:'Orbitron'; font-size:0.75rem;">JOYAS INDIE</span>
+                            <h2 class="display-5 fw-black text-white text-uppercase m-0 mb-2" style="font-weight:900;">HOLLOW KNIGHT</h2>
+                            <p class="text-custom-muted mb-4 fs-5">Desciende a las profundidades de Hallownest, un reino vasto y en ruinas lleno de misterios y peligros.</p>
+                            <button class="btn btn-action-game px-4 py-3" onclick="mostrarDetalleJuego(8)">EXPLORAR REINO</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="carousel-item h-100">
+                    <div class="hero-store-banner-slide slide-zelda">
+                        <div class="hero-overlay"></div>
+                        <div class="hero-content">
+                            <span class="badge bg-warning text-dark mb-2 fw-bold px-3 py-2" style="font-family:'Orbitron'; font-size:0.75rem;">AVENTURA ÉPICA</span>
+                            <h2 class="display-5 fw-black text-white text-uppercase m-0 mb-2" style="font-weight:900;">THE LEGEND OF ZELDA</h2>
+                            <p class="text-custom-muted mb-4 fs-5">Explora horizontes infinitos y forja tu propio camino en una tierra devastada por el tiempo.</p>
+                            <button class="btn btn-action-game px-4 py-3" onclick="mostrarDetalleJuego(26)">VER AVENTURA</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="carousel-item h-100">
+                    <div class="hero-store-banner-slide slide-resident">
+                        <div class="hero-overlay"></div>
+                        <div class="hero-content">
+                            <span class="badge bg-warning text-dark mb-2 fw-bold px-3 py-2" style="font-family:'Orbitron'; font-size:0.75rem;">SURVIVAL HORROR</span>
+                            <h2 class="display-5 fw-black text-white text-uppercase m-0 mb-2" style="font-weight:900;">RESIDENT EVIL 2</h2>
+                            <p class="text-custom-muted mb-4 fs-5">Sobrevive a la pesadilla biológica en Raccoon City con gráficos reinventados hiperrealistas.</p>
+                            <button class="btn btn-action-game px-4 py-3" onclick="mostrarDetalleJuego(15)">INGRESAR A LA PESADILLA</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="carousel-item h-100">
+                    <div class="hero-store-banner-slide slide-minecraft">
+                        <div class="hero-overlay"></div>
+                        <div class="hero-content">
+                            <span class="badge bg-warning text-dark mb-2 fw-bold px-3 py-2" style="font-family:'Orbitron'; font-size:0.75rem;">CREATIVIDAD SIN LÍMITES</span>
+                            <h2 class="display-5 fw-black text-white text-uppercase m-0 mb-2" style="font-weight:900;">MINECRAFT</h2>
+                            <p class="text-custom-muted mb-4 fs-5">Construye, sobrevive y explora mundos infinitos generados procedimentalmente con tus amigos.</p>
+                            <button class="btn btn-action-game px-4 py-3" onclick="mostrarDetalleJuego(10)">EMPEZAR A CONSTRUIR</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroGamesCarousel" data-bs-slide="prev" style="z-index: 6;">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Anterior</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroGamesCarousel" data-bs-slide="next" style="z-index: 6;">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Siguiente</span>
+            </button>
         </div>
 
         <section class="mb-4">
             <div class="row g-2">
                 <div class="col-6 col-md-3"><button class="btn btn-gaming-cat w-100 py-3 active" id="cat-Todo" onclick="filtrarCategoria('Todo', this)">TODOS LOS JUEGOS</button></div>
-                <div class="col-6 col-md-3"><button class="btn btn-gaming-cat w-100 py-3" id="cat-RPG" onclick="filtrarCategoria('RPG', this)">ROL / RPG</button></div>
+                <div class="col-6 col-md-3"><button class="btn btn-gaming-cat w-100 py-3" id="cat-RPG" onclick="filtrarCategoria('RPG', this)">ROL - RPG</button></div>
                 <div class="col-6 col-md-3"><button class="btn btn-gaming-cat w-100 py-3" id="cat-Accion" onclick="filtrarCategoria('Acción', this)">ACCIÓN</button></div>
                 <div class="col-6 col-md-3"><button class="btn btn-gaming-cat w-100 py-3" id="cat-Simulacion" onclick="filtrarCategoria('Simulación', this)">SIMULACIÓN</button></div>
             </div>
@@ -413,10 +709,10 @@
             
             <aside class="barra-lateral">
                 <h4 class="mb-3 text-uppercase text-white" style="font-size: 1rem;">OFERTA LIMITADA</h4>
-                <div class="text-center">
+                    <div class="text-center">
                     <div class="aside-img-wrapper mb-3" onclick="mostrarDetalleJuego(1)">
-                        <img src="../public/img/celeste.jpg" alt="Oferta Especial">
-                        <video src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" loop muted playsinline></video>
+                        <img src="../public/img/residentevil2.jpg" alt="Oferta Especial">
+                        <video src="../public/multimedia/resident_evil7.mp4" loop muted playsinline></video>
                     </div>
                     <div class="d-flex justify-content-between align-items-center">
                         <span class="badge bg-danger p-2 fw-bold">-38% DESCUENTO</span>
@@ -436,12 +732,10 @@
             <h3 class="mb-4 text-uppercase fw-bold text-warning" style="font-size: 1.1rem; letter-spacing: 2px;">🏆 LOGROS OBTENIDOS (<span id="logros-contador">0/4</span>)</h3>
             <div id="contenedor-logros" class="row g-3"></div>
         </div>
-
         <div class="mb-5">
             <h2 class="mb-4 text-uppercase fw-bold text-danger" style="font-size: 1.4rem;">❤️ MI LISTA DE DESEOS (<span id="wishlist-contador">0</span>)</h2>
             <div id="contenedor-wishlist" class="row g-3"></div>
         </div>
-
         <h2 class="mb-4 text-uppercase fw-bold text-white" style="font-size: 1.4rem;"> MIS LICENCIAS ADQUIRIDAS</h2>
         <div id="contenedor-biblioteca" class="row g-4"></div>
     </div>
@@ -460,7 +754,6 @@
                 </div>
                 <span class="d-block text-center text-success small mt-2 d-none" id="msg-disco-status">✔ CAMBIOS GUARDADOS</span>
             </div>
-
             <div class="p-3 rounded" style="background: var(--input-bg); border: 1px solid var(--border-color);">
                 <h6 class="fw-bold text-uppercase mb-2">[2] Simulación de Red Interna</h6>
                 <div class="form-check mb-2">
@@ -500,7 +793,6 @@
                 <div class="modal-body p-4">
                     <h5 class="fw-bold text-uppercase mb-3">TU ORDEN DE COMPRA</h5>
                     <div id="lista-items-carrito" class="mb-4" style="max-height: 200px; overflow-y: auto;"></div>
-                    
                     <div class="p-2 mb-3 rounded" style="background: var(--input-bg); border:1px solid var(--border-color);">
                         <label class="form-label small text-custom-muted fw-bold">CUPÓN DE DESCUENTO (-20%)</label>
                         <div class="input-group">
@@ -509,25 +801,20 @@
                         </div>
                         <small id="cupon-mensaje" class="d-block mt-1 small"></small>
                     </div>
-
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <span class="text-custom-muted fw-bold">TOTAL NETO:</span>
                         <h4 class="m-0 text-white fw-bold" id="carrito-precio-total">$0.00</h4>
                     </div>
-
                     <hr class="border-secondary">
-                    
                     <h6 class="fw-bold text-uppercase mb-2 text-warning" style="font-size:0.8rem;">Datos de Operador</h6>
                     <div class="mb-2"><input type="text" class="form-control form-control-sm bg-custom-input text-white" id="nombreUsuarioCarrito" placeholder="Nombre completo" required></div>
                     <div class="mb-3"><input type="email" class="form-control form-control-sm bg-custom-input text-white" id="correoUsuarioCarrito" placeholder="Correo" required></div>
-
                     <div class="form-check text-start my-3">
                         <input class="form-check-input bg-custom-input border-secondary" type="checkbox" id="checkTerminosLegales" required>
                         <label class="form-check-label small text-custom-muted" for="checkTerminosLegales">
                             Declaro que soy mayor de edad, acepto la <a href="#" class="text-warning text-decoration-none">Política de Reembolso</a> y autorizo el procesamiento de mis datos bajo los <a href="#" class="text-warning text-decoration-none">Términos de Servicio</a> de Async Gaming Store.
                         </label>
                     </div>
-
                     <button type="button" class="btn btn-action-game w-100 mt-2" onclick="validarYProcesarCompra()">AUTORIZAR Y ADQUIRIR LICENCIAS</button>
                 </div>
             </div>
@@ -541,735 +828,52 @@
         </div>
     </div>
 
+    <div class="ai-chat-widget" id="aiChatWidget">
+        <button class="ai-chat-button" id="aiChatToggle" type="button" onclick="toggleAIChat()" aria-label="Abrir asistente">AI</button>
+        <div class="ai-chat-panel d-none" id="aiChatPanel">
+            <div class="ai-chat-header">
+                <h4>Asistente AsyncIA</h4>
+                <button type="button" onclick="toggleAIChat()">✕</button>
+            </div>
+            <div class="ai-chat-messages" id="aiChatMessages">
+                <div class="ai-chat-message bot">Hola, soy tu asistente virtual. Pregúntame sobre la tienda, los juegos o cómo usar el sitio.</div>
+            </div>
+            <div class="ai-chat-input-area">
+                <input type="text" id="aiChatInput" placeholder="Escribe aquí tu pregunta..." onkeydown="if(event.key === 'Enter'){ enviarMensajeAI(); }">
+                <button type="button" onclick="enviarMensajeAI()">Enviar</button>
+            </div>
+        </div>
+    </div>
+
     <footer class="py-5" style="background: var(--bg-nav-footer); border-top: 1px solid var(--border-color); color: var(--text-muted);">
         <div class="container">
             <div class="row text-start g-4">
                 <div class="col-12 col-md-4">
                     <h4 class="logo-text mb-3">AsyncGaming <span class="logo-accent">Store</span></h4>
                     <p class="small text-custom-muted">Tu distribuidor autorizado de licencias digitales de próxima generación. Seguridad, rapidez y soporte 24/7.</p>
-                    <div class="d-flex gap-3 fs-5 mt-2">
-                        <a href="#" class="text-secondary text-decoration-none">🌐</a>
-                        <a href="#" class="text-secondary text-decoration-none">💬</a>
-                        <a href="#" class="text-secondary text-decoration-none">🎮</a>
-                    </div>
                 </div>
-                
                 <div class="col-6 col-md-4 ps-md-5">
                     <h6 class="text-white fw-bold text-uppercase small mb-3" style="font-family:'Orbitron'; letter-spacing:1px;">Legal y Soporte</h6>
                     <ul class="list-unstyled small d-flex flex-column gap-2">
                         <li><a href="#" class="text-decoration-none text-custom-muted">Términos y Condiciones de Uso</a></li>
                         <li><a href="#" class="text-decoration-none text-custom-muted">Política de Privacidad (RGPD)</a></li>
-                        <li><a href="#" class="text-decoration-none text-custom-muted">Política de Reembolsos y Cancelación</a></li>
-                        <li><a href="#" class="text-decoration-none text-custom-muted">Soporte Técnico / Contacto</a></li>
                     </ul>
                 </div>
-                
                 <div class="col-6 col-md-4">
-                    <h6 class="text-white fw-bold text-uppercase small mb-3" style="font-family:'Orbitron'; letter-spacing:1px;">Pagos Seguros Garantizados</h6>
-                    <p class="small text-custom-muted mb-2">Transacciones cifradas con protección SSL de extremo a extremo.</p>
+                    <h6 class="text-white fw-bold text-uppercase small mb-3" style="font-family:'Orbitron'; letter-spacing:1px;">Pagos Seguros</h6>
                     <div class="d-flex gap-2 flex-wrap text-white align-items-center opacity-75">
                         <span class="badge bg-secondary px-2 py-1" style="font-size: 0.75rem;">VISA</span>
-                        <span class="badge bg-secondary px-2 py-1" style="font-size: 0.75rem;">MASTERCARD</span>
                         <span class="badge bg-secondary px-2 py-1" style="font-size: 0.75rem;">PAYPAL</span>
-                        <span class="badge bg-secondary px-2 py-1" style="font-size: 0.75rem;">STRIPE</span>
                     </div>
                 </div>
             </div>
-            
             <hr class="border-secondary my-4">
-            
-            <div class="row align-items-center">
-                <div class="col-12 col-md-6 text-center text-md-start">
-                    <p class="m-0 small text-custom-muted">&copy; 2026 AsyncGaming Store. Todos los derechos reservados.</p>
-                </div>
-                <div class="col-12 col-md-6 text-center text-md-end mt-2 mt-md-0">
-                    <p class="m-0 small text-custom-muted" style="font-size: 0.75rem;">AsyncGaming Store S.A. - Reg. Mercantil N° 102948-B - Contacto: soporte@AsyncGamingStore.com</p>
-                </div>
-            </div>
+            <p class="m-0 small text-center text-custom-muted">&copy; 2026 AsyncGaming Store. Todos los derechos reservados.</p>
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
-    <script>
-        let usuarioLogueado = null;
-        let categoriaActual = 'Todo';
-        let bibliotecaJuegos = [];
-        let perfilRedActual = 'fibra'; 
-        let temporizadorBusqueda = null;
-        let carrito = [];
-        let descuentoAplicado = false;
-        let listaWishlist = [];
-
-        let listaLogros = [
-            { id: "primer_logro", titulo: "Primer Enlace", desc: "Iniciaste sesión en la plataforma Async.", desbloqueado: false, icono: "🔐" },
-            { id: "comprador_novato", titulo: "Adquisición Digital", desc: "Compraste tu primera licencia de videojuego.", desbloqueado: false, icono: "🎮" },
-            { id: "critico_gaming", titulo: "Crítico Profesional", desc: "Escribiste y subiste tu primera reseña.", desbloqueado: false, icono: "✍️" },
-            { id: "ahorro_energia", titulo: "Conciencia Eco", desc: "Activaste el modo ecológico para optimizar resources.", desbloqueado: false, icono: "🐢" }
-        ];
-
-        const catalogo = [
-            { id: 1, titulo: "Celeste", precio: "19.99", genero: "Acción", imagen: "celeste.jpg", video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4", requisitosMinimos: "Memoria: 2 GB RAM" },
-            { id: 2, titulo: "Cuphead", precio: "19.99", genero: "Acción", imagen: "cuphead.jpg", video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4", requisitosMinimos: "Memoria: 3 GB RAM" },
-            { id: 3, titulo: "Cyberpunk 2077", precio: "59.99", genero: "RPG", imagen: "cyberpunk.jpg", video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4", requisitosMinimos: "Memoria: 12 GB RAM", premium: true },
-            { id: 4, titulo: "Elden Ring", precio: "59.99", genero: "RPG", imagen: "elden.jpg", video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4", requisitosMinimos: "Memoria: 12 GB RAM", premium: true },
-            { id: 5, titulo: "Forza Horizon 5", precio: "59.99", genero: "Simulación", imagen: "forza5.jpg", video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4", requisitosMinimos: "Memoria: 8 GB RAM" },
-            { id: 6, titulo: "God of War", precio: "49.99", genero: "Acción", imagen: "god_of_war.jpg", video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4", requisitosMinimos: "Memoria: 8 GB RAM", premium: true },
-            { id: 7, titulo: "Hades", precio: "24.99", genero: "RPG", imagen: "hades.jpg", video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4", requisitosMinimos: "Memoria: 4 GB RAM" },
-            { id: 8, titulo: "Hollow Knight", precio: "14.99", genero: "Acción", imagen: "hollow.jpg", video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4", requisitosMinimos: "Memoria: 4 GB RAM" },
-            { id: 9, titulo: "It Takes Two", precio: "39.99", genero: "Acción", imagen: "ittakestwo.jpg", video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4", requisitosMinimos: "Memoria: 8 GB RAM" },
-            { id: 10, titulo: "Minecraft", precio: "29.99", genero: "Simulación", imagen: "minecraft.jpg", video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4", requisitosMinimos: "Memoria: 4 GB RAM" },
-            { id: 11, titulo: "Persona 5 Royal", precio: "59.99", genero: "RPG", imagen: "Persona5.jpg", video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4", requisitosMinimos: "Memoria: 8 GB RAM" }
-        ];
-
-        let reseñasJuegos = {
-            1: [{ usuario: "GamerPro", estrellas: 5, comentario: "Arte puro, mecánicas perfectas." }],
-            3: [{ usuario: "CyberPunk", estrellas: 4, comentario: "Inmersivo y futurista al extremo." }]
-        };
-
-        window.onload = function() {
-            crearContenedorLogrosToast();
-            cargarDeLocalStorage();
-            actualizarInterfazUsuario();
-            pintarCatalogo(catalogo);
-            pintarSeccionPremium();
-            actualizarRecuentoCarritoBadge();
-            simularPingEstable();
-        };
-
-        function crearContenedorLogrosToast() {
-            let div = document.createElement('div');
-            div.id = 'logro-toast-alert';
-            div.className = 'logro-toast';
-            div.innerHTML = `<div style="font-size:2rem;" id="logro-toast-icono">🏆</div><div><h6 class="m-0 fw-bold text-warning" style="font-family:'Orbitron';font-size:0.8rem;">¡LOGRO DESBLOQUEADO!</h6><p class="m-0 small text-white" id="logro-toast-titulo" style="font-weight:700;"></p></div>`;
-            document.body.appendChild(div);
-        }
-
-        function saltarLogro(idLogro) {
-            let logro = listaLogros.find(l => l.id === idLogro);
-            if (logro && !logro.desbloqueado) {
-                logro.desbloqueado = true;
-                document.getElementById('logro-toast-icono').innerText = logro.icono;
-                document.getElementById('logro-toast-titulo').innerText = logro.titulo;
-                let t = document.getElementById('logro-toast-alert');
-                t.classList.add('mostrar');
-                setTimeout(() => { t.classList.remove('mostrar'); }, 4000);
-                guardarEnLocalStorage();
-                pintarLogrosEnBiblioteca();
-            }
-        }
-
-        function pintarLogrosEnBiblioteca() {
-            let cont = document.getElementById('contenedor-logros');
-            if(!cont) return;
-            cont.innerHTML = "";
-            let desc = listaLogros.filter(l => l.desbloqueado).length;
-            document.getElementById('logros-contador').innerText = `${desc}/${listaLogros.length}`;
-
-            listaLogros.forEach(l => {
-                cont.innerHTML += `
-                    <div class="col-12 col-sm-6 col-md-3">
-                        <div class="p-3 rounded logro-card ${l.desbloqueado ? 'desbloqueado' : 'opacity-50'}">
-                            <div class="d-flex align-items-center gap-3">
-                                <span class="fs-3">${l.icono}</span>
-                                <div>
-                                    <h6 class="m-0 fw-bold ${l.desbloqueado ? 'text-warning' : 'text-secondary'}" style="font-family:'Orbitron'; font-size:0.85rem;">${l.titulo}</h6>
-                                    <small class="text-custom-muted d-block" style="font-size:0.75rem;">${l.desc}</small>
-                                </div>
-                            </div>
-                        </div>
-                    </div>`;
-            });
-        }
-
-        function alternarWishlist(id, event) {
-            if(event) event.stopPropagation();
-            let idx = listaWishlist.indexOf(id);
-            if(idx === -1) {
-                listaWishlist.push(id);
-                lanzarToast("Añadido a tu lista de deseos.");
-            } else {
-                listaWishlist.splice(idx, 1);
-                lanzarToast("Eliminado de la lista de deseos.");
-            }
-            guardarEnLocalStorage();
-            let btn = document.getElementById(`btn-wish-${id}`);
-            if(btn) btn.classList.toggle('active', idx === -1);
-            pintarWishlistEnBiblioteca();
-        }
-
-        function pintarWishlistEnBiblioteca() {
-            let cont = document.getElementById('contenedor-wishlist');
-            if(!cont) return;
-            cont.innerHTML = "";
-            document.getElementById('wishlist-contador').innerText = listaWishlist.length;
-
-            if(listaWishlist.length === 0) {
-                cont.innerHTML = `<div class="col-12"><p class="text-custom-muted small m-0">// No hay elementos en tu lista de deseos.</p></div>`;
-                return;
-            }
-
-            listaWishlist.forEach(id => {
-                let juego = catalogo.find(j => j.id === id);
-                if(juego) {
-                    cont.innerHTML += `
-                        <div class="col-6 col-sm-4 col-md-2" id="card-wishlist-${juego.id}">
-                            <div class="game-card" onclick="mostrarDetalleJuego(${juego.id})">
-                                <div class="card-img-wrapper">
-                                    <img src="../public/img/${juego.imagen}" alt="${juego.titulo}">
-                                </div>
-                                <div class="card-body-custom py-2 px-2">
-                                    <h6 class="m-0 text-white text-truncate small fw-bold">${juego.titulo}</h6>
-                                    <div class="d-flex justify-content-between align-items-center mt-1">
-                                        <span class="text-warning small fw-bold">$${juego.precio}</span>
-                                        <button class="btn btn-sm btn-danger p-1 py-0" onclick="alternarWishlist(${juego.id}, event)" style="font-size:0.6rem;">✕</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>`;
-                }
-            });
-        }
-
-        function alternarPerfilRendimiento() {
-            let btn = document.getElementById('btn-rendimiento');
-            if(btn.innerText.includes("TURBO")) {
-                btn.innerText = "🐢 MODE: ECO-SAVER";
-                btn.classList.replace('btn-outline-light', 'btn-outline-success');
-                saltarLogro("ahorro_energia");
-            } else {
-                btn.innerText = "🚀 MODE: TURBO";
-                btn.classList.replace('btn-outline-success', 'btn-outline-light');
-            }
-        }
-
-        function cambiarPerfilRed() {
-            perfilRedActual = document.querySelector('input[name="radioRed"]:checked').value;
-            let dot = document.getElementById('ping-dot');
-            if(perfilRedActual === 'fibra') dot.style.backgroundColor = '#10b981';
-            if(perfilRedActual === 'dsl') dot.style.backgroundColor = '#f59e0b';
-            if(perfilRedActual === 'offline') dot.style.backgroundColor = '#ef4444';
-        }
-
-        function simularPingEstable() {
-            setInterval(() => {
-                let display = document.getElementById('ping-ms');
-                if(!display) return;
-                if(perfilRedActual === 'fibra') display.innerText = Math.floor(Math.random() * (28 - 14) + 14);
-                if(perfilRedActual === 'dsl') display.innerText = Math.floor(Math.random() * (140 - 90) + 90);
-                if(perfilRedActual === 'offline') display.innerText = "DISCONNECTED";
-            }, 1500);
-        }
-
-        function actualizarTextoPrecioSlider() {
-            document.getElementById('val-precio').innerText = document.getElementById('filtro-precio').value;
-        }
-
-        function ejecutarFiltradoConLoader() {
-            if (temporizadorBusqueda) clearTimeout(temporizadorBusqueda);
-            
-            let overlay = document.getElementById('loader-catalogo');
-            let barra = document.getElementById('loader-barra-llenado');
-            overlay.style.display = 'flex';
-            barra.style.width = '0%';
-
-            let velocidad = perfilRedActual === 'fibra' ? 15 : (perfilRedActual === 'dsl' ? 60 : 0);
-            
-            if(perfilRedActual === 'offline') {
-                document.getElementById('loader-mensaje').innerText = "❌ ERROR: COMPROBAR CONEXIÓN DE RED REQUERIDA";
-                return;
-            } else {
-                document.getElementById('loader-mensaje').innerText = "ACTUALIZANDO CATÁLOGO...";
-            }
-
-            let progreso = 0;
-            let intervalo = setInterval(() => {
-                progreso += 10;
-                barra.style.width = progreso + '%';
-                if(progreso >= 100) {
-                    clearInterval(intervalo);
-                    overlay.style.display = 'none';
-                    aplicarFiltrosEfectivos();
-                }
-            }, velocidad);
-        }
-
-        function aplicarFiltrosEfectivos() {
-            let textoBusqueda = document.getElementById('buscador').value.toLowerCase().trim();
-            let precioMax = parseFloat(document.getElementById('filtro-precio').value);
-            let limitRam = document.getElementById('filtro-hardware').value;
-
-            let filtrados = catalogo.filter(juego => {
-                let cumpleCategoria = (categoriaActual === 'Todo' || juego.genero === categoriaActual);
-                let cumpleBusqueda = juego.titulo.toLowerCase().includes(textoBusqueda);
-                let cumplePrecio = parseFloat(juego.precio) <= precioMax;
-                
-                let cumpleHardware = true;
-                if(limitRam !== 'all') {
-                    let ramRequerida = parseInt(juego.requisitosMinimos.replace(/[^0-9]/g, '')) || 0;
-                    cumpleHardware = ramRequerida <= parseInt(limitRam);
-                }
-
-                return cumpleCategoria && cumpleBusqueda && cumplePrecio && cumpleHardware;
-            });
-
-            pintarCatalogo(filtrados);
-        }
-
-        function filtrarCategoria(cat, elemento) {
-            categoriaActual = cat;
-            document.querySelectorAll('.btn-gaming-cat').forEach(b => b.classList.remove('active'));
-            elemento.classList.add('active');
-            ejecutarFiltradoConLoader();
-        }
-
-        function pintarCatalogo(juegos) {
-            let mainCont = document.getElementById('contenedor-juegos');
-            mainCont.innerHTML = "";
-            
-            if(juegos.length === 0) {
-                mainCont.innerHTML = `<div class="w-100 text-center py-5 text-custom-muted"><h5 class="fw-bold"> NO SE ENCONTRARON ARCHIVOS EN LA BASE DE DATOS</h5></div>`;
-                return;
-            }
-
-            juegos.forEach(juego => {
-                let isWish = listaWishlist.includes(juego.id) ? 'active' : '';
-                let estructCard = `
-                    <div class="game-card" onclick="mostrarDetalleJuego(${juego.id})">
-                        <button class="btn-wishlist ${isWish}" id="btn-wish-${juego.id}" onclick="alternarWishlist(${juego.id}, event)">❤️</button>
-                        <div class="card-img-wrapper">
-                            <img src="../public/img/${juego.imagen}" alt="${juego.titulo}">
-                            ${juego.video ? `<video src="${juego.video}" loop muted playsinline></video>` : ''}
-                        </div>
-                        <div class="card-body-custom">
-                            <div>
-                                <small class="text-uppercase tracking-wider fw-bold text-custom-muted" style="font-size:0.75rem;">${juego.genero}</small>
-                                <h5 class="my-1 text-white text-truncate" style="font-size: 1.15rem; font-weight:700;">${juego.titulo}</h5>
-                                <p class="text-custom-muted small m-0 text-truncate" style="font-size:0.8rem;">${juego.requisitosMinimos}</p>
-                            </div>
-                            <div class="d-flex justify-content-between align-items-center mt-3">
-                                <span class="precio-badge">$${juego.precio}</span>
-                                <button class="btn btn-sm btn-outline-primary fw-bold" style="font-family:'Orbitron'; font-size:0.75rem;" onclick="añadirAlCarritoDesdeCatalogo(${juego.id}, event)">+ COMPRAR</button>
-                            </div>
-                        </div>
-                    </div>`;
-                
-                let div = document.createElement('div');
-                div.className = "position-relative";
-                div.innerHTML = estructCard;
-                mainCont.appendChild(div);
-            });
-            // Conectar eventos de hover para reproducir/pausar previews de video
-            setupHoverPreviews();
-        }
-
-        function pintarSeccionPremium() {
-            let cont = document.getElementById('contenedor-premium');
-            cont.innerHTML = "";
-            let premiums = catalogo.filter(j => j.premium);
-
-            premiums.forEach(juego => {
-                cont.innerHTML += `
-                    <div class="col-12 col-md-4">
-                        <div class="game-card premium-card" onclick="mostrarDetalleJuego(${juego.id})">
-                            <span class="premium-badge">PREMIUM EDITION</span>
-                            <div class="card-img-wrapper">
-                                <img src="../public/img/${juego.imagen}" alt="${juego.titulo}">
-                                ${juego.video ? `<video src="${juego.video}" loop muted playsinline></video>` : ''}
-                            </div>
-                            <div class="card-body-custom">
-                                <div>
-                                    <h5 class="my-1 text-warning text-truncate fw-bold" style="font-size: 1.2rem;">${juego.titulo}</h5>
-                                    <p class="text-custom-muted small m-0">${juego.requisitosMinimos} - Máximo Rendimiento Garantizado.</p>
-                                </div>
-                                <div class="d-flex justify-content-between align-items-center mt-3">
-                                    <span class="precio-badge" style="background:#f59e0b; color:#000;">$${juego.precio}</span>
-                                    <button class="btn btn-sm btn-warning fw-bold text-dark" style="font-family:'Orbitron'; font-size:0.75rem;" onclick="añadirAlCarritoDesdeCatalogo(${juego.id}, event)">ADQUIRIR</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>`;
-            });
-                    // Conectar eventos de hover para previews en la sección premium
-                    setupHoverPreviews();
-        }
-
-        function cambiarVistaHub(hub) {
-            document.getElementById('vista-tienda').style.display = hub === 'tienda' ? 'block' : 'none';
-            document.getElementById('vista-biblioteca').style.display = hub === 'biblioteca' ? 'block' : 'none';
-            document.getElementById('vista-detail').style.display = 'none';
-
-            document.getElementById('btn-hub-tienda').classList.toggle('active', hub === 'tienda');
-            document.getElementById('btn-hub-biblioteca').classList.toggle('active', hub === 'biblioteca');
-
-            if(hub === 'biblioteca') {
-                pintarMisLicenciasCompradas();
-                pintarLogrosEnBiblioteca();
-                pintarWishlistEnBiblioteca();
-            }
-        }
-
-        function mostrarDetalleJuego(id) {
-            document.getElementById('vista-tienda').style.display = 'none';
-            document.getElementById('vista-biblioteca').style.display = 'none';
-            let vistaDetalle = document.getElementById('vista-detail');
-            vistaDetalle.style.display = 'block';
-
-            let juego = catalogo.find(j => j.id === id);
-            let contenedor = document.getElementById('vista-detalle');
-
-            let listaReseñasHTML = (reseñasJuegos[id] || []).map(r => `
-                <div class="p-3 mb-2 rounded border-secondary border" style="background: var(--input-bg);">
-                    <div class="d-flex justify-content-between">
-                        <strong class="text-warning">${r.usuario}</strong>
-                        <span class="text-warning">${"★".repeat(r.estrellas)}</span>
-                    </div>
-                    <p class="m-0 small text-custom-muted mt-1">${r.comentario}</p>
-                </div>
-            `).join('');
-
-            contenedor.innerHTML = `
-                <div class="row g-5">
-                    <div class="col-12 col-md-6">
-                        <div class="detalle-img-wrapper">
-                            <img src="../public/img/${juego.imagen}" class="detalle-img" alt="${juego.titulo}">
-                        </div>
-                        <button class="btn btn-outline-secondary w-100 mt-3 fw-bold" onclick="cambiarVistaHub('tienda')">⬅ VOLVER AL CATÁLOGO GENERAL</button>
-                    </div>
-                    <div class="col-12 col-md-6">
-                        <span class="badge bg-primary mb-2 text-uppercase fw-bold">${juego.genero}</span>
-                        <h1 class="display-5 text-white fw-black m-0 mb-2">${juego.titulo}</h1>
-                        <h2 class="text-success fw-bold mb-4">$${juego.precio} USD</h2>
-                        
-                        <div class="p-4 rounded mb-4 border" style="background: var(--bg-card); border-color: var(--border-color) !important;">
-                            <h5 class="text-white small fw-bold mb-3">REQUISITOS DEL SISTEMA</h5>
-                            <p class="m-0 text-custom-muted">${juego.requisitosMinimos}</p>
-                            <p class="m-0 text-custom-muted mt-1">Almacenamiento: 45 GB de espacio disponible</p>
-                        </div>
-
-                        <button class="btn btn-action-game btn-lg px-5 py-3 w-100 mb-5" onclick="añadirAlCarritoDesdeDetalle(${juego.id})">AÑADIR ESTA LICENCIA AL CARRITO</button>
-                        
-
-                        <div class="p-4 rounded border" style="background: var(--bg-card); border-color: var(--border-color) !important;">
-                            <h4 class="text-white small fw-bold mb-3">VALORACIONES DE LOS USUARIOS</h4>
-                            <div id="box-lista-reseñas" class="mb-4">${listaReseñasHTML || '<p class="text-custom-muted small">// No hay valoraciones previas registradas para este título.</p>'}</div>
-                            
-                            <hr class="border-secondary">
-                            
-                            <form id="formNuevaReseña" onsubmit="agregarNuevaReseña(event, ${juego.id})">
-                                <h6 class="text-warning small fw-bold mb-2">DEJAR UNA VALORACIÓN</h6>
-                                <div class="mb-2">
-                                    <div class="star-rating">
-                                        <input type="radio" id="star5" name="rating" value="5" required><label for="star5">★</label>
-                                        <input type="radio" id="star4" name="rating" value="4"><label for="star4">★</label>
-                                        <input type="radio" id="star3" name="rating" value="3"><label for="star3">★</label>
-                                        <input type="radio" id="star2" name="rating" value="2"><label for="star2">★</label>
-                                        <input type="radio" id="star1" name="rating" value="1"><label for="star1">★</label>
-                                    </div>
-                                </div>
-                                <div class="mb-2"><input type="text" class="form-control form-control-sm bg-custom-input text-white" id="reseñaAutor" placeholder="Tu alias..." required></div>
-                                <div class="mb-2"><textarea class="form-control form-control-sm bg-custom-input text-white" id="reseñaTexto" rows="2" placeholder="Escribe tu análisis aquí..." required></textarea></div>
-                                <button type="submit" class="btn btn-sm btn-outline-warning fw-bold px-3">SUBIR RESEÑA</button>
-                            </form>
-                        </div>
-                    </div>
-                </div>`;
-        }
-
-        function agregarNuevaReseña(event, juegoId) {
-            event.preventDefault();
-            let autor = document.getElementById('reseñaAutor').value.trim();
-            let texto = document.getElementById('reseñaTexto').value.trim();
-            let estrellas = parseInt(document.querySelector('input[name="rating"]:checked').value);
-
-            if(!reseñasJuegos[juegoId]) reseñasJuegos[juegoId] = [];
-            reseñasJuegos[juegoId].push({ usuario: autor, estrellas: estrellas, comentario: texto });
-            
-            saltarLogro("critico_gaming");
-            guardarEnLocalStorage();
-            mostrarDetalleJuego(juegoId);
-            lanzarToast("Tu análisis ha sido indexado correctamente.");
-        }
-
-        function abrirModalLogin() {
-            new bootstrap.Modal(document.getElementById('modalLogin')).show();
-        }
-
-        function procesarLogin(e) {
-            e.preventDefault();
-            let correo = document.getElementById('loginCorreo').value.trim();
-            usuarioLogueado = correo.split('@')[0].toUpperCase();
-            bootstrap.Modal.getInstance(document.getElementById('modalLogin')).hide();
-            
-            saltarLogro("primer_logro");
-            actualizarInterfazUsuario();
-            lanzarToast(`Terminal enlazada al operador: ${usuarioLogueado}`);
-        }
-
-        function actualizarInterfazUsuario() {
-            let seccion = document.getElementById('seccion-usuario');
-            if(usuarioLogueado) {
-                seccion.innerHTML = `
-                    <div class="d-flex align-items-center gap-2">
-                        <span class="badge bg-dark border border-secondary text-white fw-bold px-3 py-2" style="font-family:'Orbitron'; font-size:0.8rem;">👤 ${usuarioLogueado}</span>
-                        <button class="btn btn-sm btn-outline-danger" onclick="cerrarSesion()" style="font-family:'Orbitron'; padding:6px 10px;">✕</button>
-                    </div>`;
-            } else {
-                seccion.innerHTML = `<button class="btn btn-action-game py-2 px-3" style="font-size: 0.75rem;" onclick="abrirModalLogin()">LOGIN</button>`;
-            }
-        }
-
-        function cerrarSesion() {
-            usuarioLogueado = null;
-            actualizarInterfazUsuario();
-            lanzarToast("Sesión del operador finalizada.");
-        }
-
-        function añadirAlCarritoDesdeCatalogo(id, event) {
-            if(event) event.stopPropagation();
-            agregarAlCarritoLogica(id);
-        }
-
-        function añadirAlCarritoDesdeDetalle(id) {
-            agregarAlCarritoLogica(id);
-        }
-
-        function agregarAlCarritoLogica(id) {
-            let juego = catalogo.find(j => j.id === id);
-            if(carrito.some(item => item.id === id)) {
-                lanzarToast("Esta licencia digital ya se encuentra en tu orden de compra.");
-                return;
-            }
-            carrito.push(juego);
-            actualizarRecuentoCarritoBadge();
-            lanzarToast(`"${juego.titulo}" añadido al carrito.`);
-        }
-
-        function actualizarRecuentoCarritoBadge() {
-            document.getElementById('badge-carrito-recuento').innerText = carrito.length;
-        }
-
-        function abrirModalCarrito() {
-            let modal = new bootstrap.Modal(document.getElementById('modalCarrito'));
-            let contenedor = document.getElementById('lista-items-carrito');
-            contenedor.innerHTML = "";
-
-            if(carrito.length === 0) {
-                contenedor.innerHTML = `<p class="text-custom-muted text-center py-3 small">// El carro de adquisición está vacío.</p>`;
-            } else {
-                carrito.forEach((juego, index) => {
-                    contenedor.innerHTML += `
-                        <div class="d-flex justify-content-between align-items-center mb-2 p-2 rounded" style="background: var(--input-bg); border: 1px solid var(--border-color);">
-                            <div class="d-flex align-items-center gap-2">
-                                <img src="../public/img/${juego.imagen}" style="width:45px; height:30px; object-fit:cover; border-radius:4px;">
-                                <span class="text-white small fw-bold text-truncate" style="max-width:180px;">${juego.titulo}</span>
-                            </div>
-                            <div class="d-flex align-items-center gap-3">
-                                <span class="text-success small fw-bold">$${juego.precio}</span>
-                                <button class="btn btn-sm btn-danger p-1 py-0" onclick="eliminarDelCarrito(${index})" style="font-size:0.7rem;">✕</button>
-                            </div>
-                        </div>`;
-                });
-            }
-
-            actualizarPrecioTotalCarrito();
-            modal.show();
-        }
-
-        function eliminarDelCarrito(index) {
-            carrito.splice(index, 1);
-            actualizarRecuentoCarritoBadge();
-            abrirModalCarrito();
-        }
-
-        function aplicarCuponDescuento() {
-            let codigo = document.getElementById('cupon-input').value.trim();
-            let msg = document.getElementById('cupon-mensaje');
-            if(codigo === 'NEXUS20') {
-                descuentoAplicado = true;
-                msg.innerText = "✔ CUPÓN VALIDADOR ADMITIDO: -20% REDUCCIÓN";
-                msg.className = "d-block mt-1 small text-success";
-            } else {
-                msg.innerText = "✕ CÓDIGO INVÁLIDO O CADUCADO";
-                msg.className = "d-block mt-1 small text-danger";
-            }
-            actualizarPrecioTotalCarrito();
-        }
-
-        function actualizarPrecioTotalCarrito() {
-            let total = carrito.reduce((acc, juego) => acc + parseFloat(juego.precio), 0);
-            if(descuentoAplicado) total = total * 0.8;
-            document.getElementById('carrito-precio-total').innerText = `$${total.toFixed(2)}`;
-        }
-
-        function validarYProcesarCompra() {
-            const checkLegales = document.getElementById('checkTerminosLegales');
-            const nombre = document.getElementById('nombreUsuarioCarrito').value.trim();
-            const correo = document.getElementById('correoUsuarioCarrito').value.trim();
-
-            if (carrito.length === 0) {
-                alert("El carrito está vacío.");
-                return;
-            }
-
-            if (!nombre || !correo) {
-                alert("Por favor, introduce los datos de operador obligatorios para la facturación.");
-                return;
-            }
-
-            if (!checkLegales.checked) {
-                alert("Para proceder con la compra de licencias digitales, debes leer y aceptar los Términos de Servicio y las Políticas de Reembolso.");
-                return;
-            }
-
-            procesarCompraCarrito();
-        }
-
-        function procesarCompraCarrito() {
-            carrito.forEach(juego => {
-                if(!bibliotecaJuegos.includes(juego.id)) {
-                    bibliotecaJuegos.push(juego.id);
-                }
-            });
-            
-            carrito = [];
-            descuentoAplicado = false;
-            actualizarRecuentoCarritoBadge();
-            saltarLogro("comprador_novato");
-            guardarEnLocalStorage();
-            bootstrap.Modal.getInstance(document.getElementById('modalCarrito')).hide();
-            
-            lanzarToast("💳 Transacción autorizada por la red bancaria. Licencias inyectadas.");
-            cambiarVistaHub('biblioteca');
-        }
-
-        function pintarMisLicenciasCompradas() {
-            let cont = document.getElementById('contenedor-biblioteca');
-            cont.innerHTML = "";
-            document.getElementById('badge-total-biblioteca').innerText = bibliotecaJuegos.length;
-
-            if(bibliotecaJuegos.length === 0) {
-                cont.innerHTML = `
-                    <div class="col-12 text-center py-5 rounded" style="background: var(--bg-card); border: 1px dashed var(--border-color);">
-                        <p class="text-custom-muted m-0">// Tu biblioteca está vacía. No posees licencias de software activas actualmente.</p>
-                    </div>`;
-                return;
-            }
-
-            bibliotecaJuegos.forEach(id => {
-                let juego = catalogo.find(j => j.id === id);
-                if(juego) {
-                    cont.innerHTML += `
-                        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                            <div class="game-card p-0" style="cursor:default;">
-                                <div class="card-img-wrapper">
-                                    <img src="../public/img/${juego.imagen}" alt="${juego.titulo}">
-                                </div>
-                                <div class="card-body-custom">
-                                    <div>
-                                        <h5 class="m-0 text-white fw-bold mb-1 text-truncate" style="font-size:1.1rem;">${juego.titulo}</h5>
-                                        <span class="badge bg-success" style="font-size:0.65rem; font-family:'Orbitron';">LICENCIA ACTIVA</span>
-                                    </div>
-                                    <button class="btn btn-sm btn-action-game w-100 mt-3 py-2" onclick="lanzarSimuladorDescarga('${juego.titulo}')" style="background:#2563eb;">⚡ EJECUTAR INSTALADOR</button>
-                                </div>
-                            </div>
-                        </div>`;
-                }
-            });
-        }
-
-        function lanzarSimuladorDescarga(titulo) {
-            lanzarToast(`Preparando ejecución y descifrado de binarios para: ${titulo}`);
-        }
-
-        function alternarTema() {
-            let html = document.documentElement;
-            let btn = document.getElementById('btn-tema');
-            if(html.getAttribute('data-theme') === 'dark') {
-                html.setAttribute('data-theme', 'light');
-                btn.innerText = "☀️";
-            } else {
-                html.setAttribute('data-theme', 'dark');
-                btn.innerText = "🌙";
-            }
-        }
-
-        function lanzarToast(mensaje) {
-            document.getElementById('toast-body-contenido').innerText = mensaje;
-            let elem = document.getElementById('toast-notificacion');
-            let toast = new bootstrap.Toast(elem);
-            toast.show();
-        }
-
-        // Reproducir/pausar previews al pasar el cursor sobre la tarjeta
-        function setupHoverPreviews() {
-            document.querySelectorAll('.card-img-wrapper, .aside-img-wrapper').forEach(wrapper => {
-                const video = wrapper.querySelector('video');
-                if(!video) return;
-
-                // evitar añadir listeners múltiples
-                if(wrapper._hoverAttached) return;
-                wrapper._hoverAttached = true;
-
-                // cargar metadata para evitar saltos al reproducir
-                try { video.preload = 'metadata'; } catch(e) {}
-
-                wrapper.addEventListener('mouseenter', (e) => {
-                    try {
-                        video.currentTime = 0;
-                        const p = video.play();
-                        if(p && typeof p.catch === 'function') p.catch(() => {});
-                        video.style.opacity = '1';
-                    } catch(err) {}
-                });
-
-                wrapper.addEventListener('mouseleave', (e) => {
-                    try {
-                        video.pause();
-                        video.currentTime = 0;
-                        video.style.opacity = '';
-                    } catch(err) {}
-                });
-            });
-        }
-
-        function guardarEnLocalStorage() {
-            localStorage.setItem('nexus_biblioteca', JSON.stringify(bibliotecaJuegos));
-            localStorage.setItem('nexus_reseñas', JSON.stringify(reseñasJuegos));
-            localStorage.setItem('nexus_logros', JSON.stringify(listaLogros));
-            localStorage.setItem('nexus_wishlist', JSON.stringify(listaWishlist));
-            let status = document.getElementById('msg-disco-status');
-            if(status) {
-                status.classList.remove('d-none');
-                setTimeout(() => status.classList.add('d-none'), 2000);
-            }
-        }
-
-        function cargarDeLocalStorage() {
-            if(localStorage.getItem('nexus_biblioteca')) bibliotecaJuegos = JSON.stringify(localStorage.getItem('nexus_biblioteca'));
-            if(localStorage.getItem('nexus_reseñas')) reseñasJuegos = JSON.stringify(localStorage.getItem('nexus_reseñas'));
-            if(localStorage.getItem('nexus_wishlist')) listaWishlist = JSON.stringify(localStorage.getItem('nexus_wishlist'));
-            if(localStorage.getItem('nexus_logros')) {
-                let guardados = JSON.stringify(localStorage.getItem('nexus_logros'));
-                listaLogros.forEach(l => {
-                    let g = guardados.find(x => x.id === l.id);
-                    if(g) l.desbloqueado = g.desbloqueado;
-                });
-            }
-        }
-
-        function formatearUnidad() {
-            if(confirm("⚠ ATENCIÓN: Se purgarán todas las licencias, logros y listas guardadas del disco local. ¿Proceder con el formateo?")) {
-                localStorage.clear();
-                bibliotecaJuegos = [];
-                listaWishlist = [];
-                carrito = [];
-                listaLogros.forEach(l => l.desbloqueado = false);
-                actualizarRecuentoCarritoBadge();
-                cambiarVistaHub('tienda');
-                lanzarToast("Unidad formateada. Todos los registros locales eliminados.");
-            }
-        }
-    </script>
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../models/product.js"></script>
+    <script src="../controller/controller.js"></script>
 </body>
 </html>
